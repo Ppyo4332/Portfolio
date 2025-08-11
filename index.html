@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Paul Justin Papio - Portfolio</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #121212;
+        color: #e0e0e0;
+        line-height: 1.6;
+    }
+    a { color: #00aaff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header {
+        background-color: #00aaff;
+        color: white;
+        padding: 30px 20px;
+        text-align: center;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+    }
+    header h1 { margin: 0; font-size: 2.5rem; }
+    nav { margin-top: 15px; }
+    nav a { color: white; margin: 0 15px; font-weight: bold; transition: opacity 0.2s; }
+    nav a:hover { opacity: 0.85; }
+
+    .container { max-width: 1100px; margin: auto; padding: 50px 20px; }
+    .section-title { text-align: center; color: #00aaff; margin-bottom: 30px; font-size: 2rem; }
+
+    #pfp { display: flex; justify-content: center; margin: 30px 0; }
+    #pfp img {
+        max-width: 200px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+        transition: transform 0.3s ease;
+    }
+    #pfp img:hover { transform: scale(1.05); }
+
+    .intro-text { text-align: center; max-width: 700px; margin: auto; }
+
+    .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+    .skill-card {
+        background: #1e1e1e;
+        padding: 20px;
+        text-align: center;
+        border-radius: 12px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .skill-card:hover { transform: translateY(-5px); box-shadow: 0 6px 14px rgba(0,0,0,0.4); }
+    .skill-card img { max-width: 80px; margin-bottom: 15px; }
+    .skill-card span { display: block; font-weight: bold; font-size: 1.1rem; }
+
+    .experience-list {
+        list-style: none;
+        text-align: center;
+        padding-left: 0;
+    }
+    .experience-list li { margin-bottom: 8px; }
+
+    #cert-slider { width: 520px; margin: 30px auto; text-align: center; position: relative; }
+    .cert-slide { display: none; }
+    .cert-slide.active { display: block; }
+    .cert-img-placeholder {
+        width: 400px; height: 400px; background: #1e1e1e; border-radius: 12px;
+        margin: 0 auto 15px auto; display:flex; align-items:center; justify-content:center;
+        overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,0.4);
+    }
+    .cert-img-placeholder img { max-width:100%; max-height:100%; object-fit:contain; }
+
+    #prev-cert, #next-cert {
+        position: absolute; top: 50%; transform: translateY(-50%);
+        background: #00aaff; color: white; border: none; border-radius: 50%;
+        width: 36px; height: 36px; font-size: 1.5rem; cursor: pointer; opacity: 0.85;
+        transition: background 0.2s;
+    }
+    #prev-cert:hover, #next-cert:hover { background: #0077aa; }
+    #prev-cert { left: -50px; } #next-cert { right: -50px; }
+
+    .projects-grid {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;
+    }
+    .project-card {
+        background: #1e1e1e; border-radius: 12px; padding: 20px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .project-card:hover { transform: translateY(-5px); box-shadow: 0 6px 14px rgba(0,0,0,0.4); }
+    .project-card h3 { color: #00aaff; margin-top: 0; }
+
+    .contact-text { text-align: center; font-size: 1.1rem; }
+    footer {
+        background-color: #00aaff; color: white; text-align: center;
+        padding: 15px 0; margin-top: 50px;
+    }
+
+    /* NEW: About row (only layout change) */
+    .about-row { display: flex; gap: 30px; align-items: stretch; max-width: 1100px; margin: 30px auto; padding: 0 20px; box-sizing: border-box; }
+    .about-left { flex: 0 0 320px; display: flex; align-items: stretch; }
+    .about-left img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.6); }
+    .about-right { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 20px 0; }
+    .about-right .section-title { text-align: left; margin: 0 0 12px 0; }
+    .about-right .intro-text { text-align: left; margin: 0; }
+
+    @media (max-width: 900px) {
+        .about-row { flex-direction: column; padding: 0 20px; }
+        .about-left { flex: none; width: 100%; }
+        .about-left img { height: auto; }
+        .about-right .section-title { text-align: center; }
+        .about-right .intro-text { text-align: center; }
+        #prev-cert { left: 10px; } #next-cert { right: 10px; }
+        #cert-slider { width: 100%; }
+        .cert-img-placeholder { width: 100%; height: auto; }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Paul Justin Papio</h1>
+    <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<div class="about-row">
+    <div class="about-left">
+        <img src="assets/picture.jpg" alt="Profile Picture" />
+    </div>
+    <div class="about-right">
+        <h2 class="section-title">About Me</h2>
+        <p class="intro-text">
+            Hello! I am Paul Justin Papio, a passionate programmer with expertise in multiple coding languages.
+            I create efficient, scalable, and modern software solutions that solve real-world problems.
+        </p>
+    </div>
+</div>
+
+<section class="container" id="skills">
+    <h2 class="section-title">My Skills</h2>
+    <div class="skills">
+        <div class="skill-card">
+            <img src="/assets/java.png" alt="Java Icon">
+            <span>Java</span>
+        </div>
+        <div class="skill-card">
+            <img src="assets/python.png" alt="Python Icon">
+            <span>Python</span>
+        </div>
+        <div class="skill-card">
+            <img src="assets/webdev.png" alt="Web Development Icon">
+            <span>Web Development</span>
+        </div>
+        <div class="skill-card">
+            <img src="assets/c++.png" alt="C++ Icon">
+            <span>C++</span>
+        </div>
+        <div class="skill-card">
+            <img src="assets/csharp.png" alt="C# Icon">
+            <span>C#</span>
+        </div>
+    </div>
+</section>
+
+<section class="container" id="experience">
+    <h2 class="section-title">Experience</h2>
+    <ul class="experience-list">
+        <li><strong>Java Programming</strong> (2023) - Present</li>
+        <li><strong>Python Programming</strong> (2024) - Present</li>
+        <li><strong>Website Development</strong> (2024) - Present</li>
+        <li><strong>C++ Programming</strong> (2023) - Present</li>
+        <li><strong>C# Programming</strong> (2023) - Present</li>
+    </ul>
+</section>
+
+<section class="container" id="certifications">
+    <h2 class="section-title">Certifications</h2>
+    <div id="cert-slider">
+        <div class="cert-slide active">
+            <div class="cert-img-placeholder">
+                <img src="assets/cryptography.jpg" alt="Cryptography Certificate">
+            </div>
+            <h3>Great Learning Academy</h3>
+            <p>Introduction to Cryptography</p>
+        </div>
+        <div class="cert-slide">
+            <div class="cert-img-placeholder">
+                <span>📄</span>
+            </div>
+            <h3>Certification 2</h3>
+            <p>Placeholder for certification description.</p>
+        </div>
+        <div class="cert-slide">
+            <div class="cert-img-placeholder">
+                <span>📄</span>
+            </div>
+            <h3>Certification 3</h3>
+            <p>Placeholder for certification description.</p>
+        </div>
+        <button id="prev-cert">❮</button>
+        <button id="next-cert">❯</button>
+    </div>
+</section>
+
+<section class="container" id="projects">
+    <h2 class="section-title">Projects</h2>
+    <div class="projects-grid">
+        <div class="project-card">
+            <h3>Personal Portfolio Website</h3>
+            <p>My own personal e-portfolio programmed using HTML, CSS, and JavaScript.</p>
+        </div>
+        <div class="project-card">
+            <h3>Inventory Management System</h3>
+            <p>A simple inventory management system.</p>
+        </div>
+        <div class="project-card">
+            <h3>Budget Tracker</h3>
+            <p>A budget tracker used to keep track of one's spending.</p>
+        </div>
+    </div>
+</section>
+
+<section class="container" id="contact">
+    <h2 class="section-title">Contact Me</h2>
+    <p class="contact-text">Email: <a href="mailto:pauljustinpapio@gmail.com">pauljustinpapio@gmail.com</a></p>
+    <p class="contact-text">GitHub: <a href="https://github.com/Ppyo4332" target="_blank">github.com/Ppyo4332</a></p>
+</section>
+
+<footer>
+    <p>&copy; 2025 Paul Justin Papio. All rights reserved.</p>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const slides = document.querySelectorAll('.cert-slide');
+    let currentSlide = 0;
+    function showSlide(idx) {
+        slides.forEach((slide, i) => {
+            slide.classList.toggle('active', i === idx);
+        });
+    }
+    document.getElementById('prev-cert').onclick = function() {
+        currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+        showSlide(currentSlide);
+    };
+    document.getElementById('next-cert').onclick = function() {
+        currentSlide = (currentSlide + 1) % slides.length;
+        showSlide(currentSlide);
+    };
+});
+</script>
+
+</body>
+</html>
